@@ -19,6 +19,11 @@ export const metadata: Metadata = {
   },
   description:
     "Crekaar Interiors & Architects: architecture, complete interior design and custom furniture manufactured in our own workshop. Amravati and Pune, Maharashtra.",
+  icons: {
+    icon: "/favicon.svg",
+    shortcut: "/favicon.svg",
+    apple: "/favicon.svg",
+  },
   openGraph: {
     title: "Crekaar — Architecture, Interiors & Custom Furniture",
     description:
