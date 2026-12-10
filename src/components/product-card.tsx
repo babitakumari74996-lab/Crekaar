@@ -7,6 +7,7 @@ import type { ProductCardData } from "@/lib/queries";
 import { useCart } from "@/lib/store";
 import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
+import { ImageWithFallback } from "@/components/ImageWithFallback";
 
 export function ProductCard({ product, index = 0 }: { product: ProductCardData; index?: number }) {
   const addLine = useCart((s) => s.addLine);
@@ -50,16 +51,15 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
       <div className="relative overflow-hidden bg-stone-soft">
         <Link href={`/product/${product.slug}`} className="card-media block aspect-[4/5] w-full" aria-label={product.name}>
           {primary ? (
-            <img
+            <ImageWithFallback
               src={primary}
               alt={product.images[0]?.alt || product.name}
               width={800}
               height={1000}
               loading="lazy"
-              onError={(e) => {
-                e.currentTarget.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'%3E%3Crect fill='%23E5E5E5' width='400' height='500'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23999' font-family='system-ui' font-size='14'%3EImage unavailable%3C/text%3E%3C/svg%3E";
-              }}
               className={cn("h-full w-full object-cover", secondary && "transition-opacity duration-500 group-hover:opacity-0")}
+              productSlug={product.slug}
+              productName={product.name}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-graphite/50">
@@ -67,13 +67,15 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
             </div>
           )}
           {secondary ? (
-            <img
+            <ImageWithFallback
               src={secondary}
               alt={product.images[1]?.alt || `${product.name} alternate view`}
               width={800}
               height={1000}
               loading="lazy"
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+              productSlug={product.slug}
+              productName={product.name}
             />
           ) : null}
         </Link>
