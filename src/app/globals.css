@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f7f4ef;
+  --color-paper: #fdfbf7;
+  --color-ink: #1e1e1c;
+  --color-graphite: #3a3a36;
+  --color-stone: #d8cfc0;
+  --color-stone-soft: #eae3d8;
+  --color-brass: #9a7b4f;
+  --color-brass-deep: #7d6239;
+  --color-clay: #a9745b;
+  --color-olive: #6e7355;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-brass); color: #fff; }
+  :focus-visible {
+    outline: 2px solid var(--color-brass-deep);
+    outline-offset: 3px;
+  }
+  a { text-underline-offset: 3px; }
+  input, select, textarea { font: inherit; }
+}
+
+@utility container-editorial {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 88rem;
+  padding-inline: 1.25rem;
+}
+@media (min-width: 768px) {
+  .container-editorial { padding-inline: 2.5rem; }
+}
+@media (min-width: 1280px) {
+  .container-editorial { padding-inline: 3.5rem; }
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.rule {
+  border-top: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size 0.35s ease;
+}
+.link-underline:hover { background-size: 100% 1px; }
+
+.reveal {
+  animation: reveal-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+.stagger > * { animation: reveal-up 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+.stagger > *:nth-child(7) { animation-delay: 360ms; }
+.stagger > *:nth-child(8) { animation-delay: 420ms; }
+
+.card-media img {
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.group:hover .card-media img { transform: scale(1.045); }
+
+.prose-crekaar { font-size: 1rem; line-height: 1.8; }
+.prose-crekaar h2 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin: 2.2rem 0 0.9rem; }
+.prose-crekaar h3 { font-size: 1.15rem; margin: 1.6rem 0 0.6rem; }
+.prose-crekaar p { margin-bottom: 1rem; color: var(--color-graphite); }
+.prose-crekaar ul { list-style: disc; padding-left: 1.25rem; margin-bottom: 1rem; color: var(--color-graphite); }
+.prose-crekaar li { margin-bottom: 0.4rem; }
+.prose-crekaar a { color: var(--color-brass-deep); text-decoration: underline; }
+.prose-crekaar strong { color: var(--color-ink); }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .acc-icon { transform: rotate(45deg); }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+.skeleton {
+  background: linear-gradient(90deg, #ece5da 25%, #f4eee5 37%, #ece5da 63%);
+  background-size: 400% 100%;
+  animation: skeleton 1.4s ease infinite;
+}
+@keyframes skeleton {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal, .stagger > * { animation: none; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
