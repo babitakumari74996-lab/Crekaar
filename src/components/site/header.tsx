@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { NAV_LINKS, SHOP_MEGA_COLUMNS } from "@/lib/content";
 import { cartCount, useCart } from "@/lib/store";
 import { useFocusTrap } from "@/lib/use-focus-trap";
@@ -20,6 +20,7 @@ type HeaderProps = {
 export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collections, user }: HeaderProps) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [headerHidden, setHeaderHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mega, setMega] = useState<"shop" | "collections" | null>(null);
   const lines = useCart((s) => s.lines);
@@ -28,10 +29,29 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
   const [mounted, setMounted] = useState(false);
   const closeMobile = useCallback(() => setMobileOpen(false), []);
   const drawerRef = useFocusTrap<HTMLDivElement>(mobileOpen, closeMobile);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     setMounted(true);
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrolled(currentScrollY > 12);
+      
+      // Auto-hide header logic
+      if (currentScrollY > 100) {
+        if (currentScrollY > lastScrollY.current) {
+          // Scrolling down - hide header
+          setHeaderHidden(true);
+        } else {
+          // Scrolling up - show header
+          setHeaderHidden(false);
+        }
+      } else {
+        // Near top - always show header
+        setHeaderHidden(false);
+      }
+      lastScrollY.current = currentScrollY;
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -49,13 +69,14 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
     <>
       <header
         className={cn(
-          "sticky top-0 z-[60] border-b transition-all duration-500",
+          "sticky top-0 z-[60] border-b transition-all duration-300",
           scrolled ? "border-ink/10 bg-ivory/95 backdrop-blur-md shadow-[0_1px_20px_rgba(30,30,28,0.06)]" : "border-transparent bg-ivory",
+          headerHidden ? "-translate-y-full" : "translate-y-0",
         )}
         onMouseLeave={() => setMega(null)}
       >
         <div className="container-editorial">
-          <div className={cn("flex items-center justify-between gap-4 transition-all duration-500", scrolled ? "h-16" : "h-20 md:h-24")}>
+          <div className={cn("flex items-center justify-between gap-4 transition-all duration-500", scrolled ? "h-14" : "h-16 md:h-20")}>
             <div className="flex items-center justify-between gap-2 md:hidden w-full">
               <div className="flex items-center gap-2">
                 <button
@@ -80,7 +101,7 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
                 </Link>
               </div>
               
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 ms-auto">
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
@@ -128,40 +149,42 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
               </span>
             </Link>
 
-            <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-              {NAV_LINKS.filter((l) => !l.mega).map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "link-underline py-2 text-[0.78rem] uppercase tracking-[0.16em] transition-colors",
-                    pathname === link.href ? "text-brass-deep" : "text-ink hover:text-brass-deep",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              ))}
-              {NAV_LINKS.filter((l) => l.mega).map((link) => (
-                <button
-                  key={link.href}
-                  type="button"
-                  aria-expanded={mega === link.mega}
-                  aria-haspopup="true"
-                  onMouseEnter={() => setMega(link.mega!)}
-                  onFocus={() => setMega(link.mega!)}
-                  onClick={() => setMega(mega === link.mega ? null : link.mega!)}
-                  className={cn(
-                    "flex items-center gap-1.5 py-2 text-[0.78rem] uppercase tracking-[0.16em] transition-colors",
-                    mega === link.mega ? "text-brass-deep" : "text-ink hover:text-brass-deep",
-                  )}
-                >
-                  {link.label}
-                  <span aria-hidden className={cn("text-[0.55rem] transition-transform", mega === link.mega && "rotate-180")}>▾</span>
-                </button>
-              ))}
+            <nav aria-label="Primary" className="hidden lg:flex lg:items-center lg:justify-center lg:flex-1 lg:gap-8">
+              {NAV_LINKS.map((link) => {
+                if (link.mega) {
+                  return (
+                    <button
+                      key={link.href}
+                      type="button"
+                      aria-expanded={mega === link.mega}
+                      aria-haspopup="true"
+                      onClick={() => setMega(mega === link.mega ? null : link.mega!)}
+                      className={cn(
+                        "flex items-center gap-1.5 py-2 text-[0.78rem] uppercase tracking-[0.16em] transition-colors",
+                        mega === link.mega ? "text-brass-deep" : "text-ink hover:text-brass-deep",
+                      )}
+                    >
+                      {link.label}
+                      <span aria-hidden className={cn("text-[0.55rem] transition-transform", mega === link.mega && "rotate-180")}>▾</span>
+                    </button>
+                  );
+                }
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "link-underline py-2 text-[0.78rem] uppercase tracking-[0.16em] transition-colors",
+                      pathname === link.href ? "text-brass-deep" : "text-ink hover:text-brass-deep",
+                    )}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
             </nav>
 
-            <div className="hidden md:flex items-center gap-1">
+            <div className="hidden md:flex items-center gap-1 ms-auto">
               <button
                 type="button"
                 onClick={() => setSearchOpen(true)}
@@ -346,7 +369,7 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
                 </Link>
               ))}
             </nav>
-            <div className="mt-6 space-y-3 border-t border-ink/10 pt-5">
+            <div className="mt-4 space-y-2 border-t border-ink/10 pt-4 pb-6">
               <div className="flex items-center gap-4 text-sm">
                 <Link href={user ? "/account" : "/account/login"} onClick={closeMobile} className="underline">
                   {user ? `Hi, ${user.name.split(" ")[0]}` : "Account"}
@@ -362,7 +385,7 @@ export function SiteHeader({ phoneDisplay, whatsappNumber, categories, collectio
                 className="flex min-h-12 items-center justify-center gap-2 bg-ink px-5 text-xs uppercase tracking-[0.16em] text-ivory"
               >
                 <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5.011L.216 21.796l4.682-1.162c2.153.581 4.484.876 6.787.876 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.263.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.821.487 3.53 1.338 5.011L.216 21.796l4.682-1.162c2.153.581 4.484.876 6.787.876 5.523 0 10-4.477 10-10S17.523 2 12 2z" />
                 </svg>
                 <span>{phoneDisplay}</span>
               </a>

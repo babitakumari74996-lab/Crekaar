@@ -76,7 +76,7 @@ export const mockCategories = [
     name: "Bedroom",
     slug: "bedroom",
     description: "Quiet bedrooms with considered storage and soft light.",
-    imageUrl: IMG(15867752, 700, 700),
+    imageUrl: IMG(11018287, 700, 700),
     sortOrder: 6,
     isEnabled: true,
     isDemo: true,
@@ -563,12 +563,12 @@ export const mockProducts: ProductCardData[] = productData.map((p, i) => {
     { url: IMG(p.img), alt: `${p.name} — demo image` },
     { url: IMG(p.img2, 1000, 1250), alt: `${p.name} alternate view — demo image` },
   ];
-  const variants: CardVariant[] = p.variants.map((v, vi) => ({
+  const variants: CardVariant[] = p.variants.map((v: (string | number | null)[], vi) => ({
     id: vi + 1,
-    name: v[0],
-    colour: v[1],
-    price: v[3],
-    stockQuantity: v[4],
+    name: String(v[0] ?? ""),
+    colour: v[1] ? String(v[1]) : null,
+    price: v[3] ? String(v[3]) : null,
+    stockQuantity: typeof v[4] === "number" ? v[4] : null,
     imageUrl: IMG(p.img),
   }));
 

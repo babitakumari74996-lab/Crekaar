@@ -39,7 +39,7 @@ function getDb() {
 
   // Wrap the pool's query method to catch connection errors
   const originalQuery = pool.query.bind(pool);
-  pool.query = async (text: string, params?: any[]) => {
+  const wrappedQuery = async (text: string, params?: any[]) => {
     try {
       return await originalQuery(text, params);
     } catch (e: any) {
@@ -53,7 +53,13 @@ function getDb() {
     }
   };
 
-  return drizzle(pool);
+  // Create a new pool-like object with the wrapped query method
+  const wrappedPool = {
+    ...pool,
+    query: wrappedQuery,
+  };
+
+  return drizzle(wrappedPool as any);
 }
 
 export const db = getDb();

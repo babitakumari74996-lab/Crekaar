@@ -17,6 +17,19 @@ export type PlacedOrder = {
 
 export type OrderLineInput = { productId: number; variantId?: number | null; quantity: number };
 
+interface ResolvedLine {
+  productId: number;
+  variantId: number | null;
+  productName: string;
+  variantName: string | null;
+  imageUrl: string | null;
+  sku: string | null;
+  quantity: number;
+  unitPrice: number;
+  lineTotal: number;
+  isDemo: boolean;
+}
+
 export async function computeServerCart(lines: OrderLineInput[]) {
   const ids = Array.from(new Set(lines.map((l) => l.productId)));
   if (!ids.length) return { ok: false as const, error: "Your cart is empty." };
@@ -26,16 +39,16 @@ export async function computeServerCart(lines: OrderLineInput[]) {
     ? await db.select().from(t.productVariants).where(inArray(t.productVariants.id, variantIds))
     : [];
 
-  const resolved = [];
+  const resolved: ResolvedLine[] = [];
   for (const line of lines) {
-    const product = products.find((p) => p.id === line.productId);
+    const product = products.find((p: { id: number; isPublished: boolean; pricingOnRequest: boolean; price: string | null; name: string }) => p.id === line.productId);
     if (!product || !product.isPublished) {
       return { ok: false as const, error: "One of the items in your cart is no longer available. Please remove it and try again." };
     }
     if (product.pricingOnRequest || product.price === null) {
       return { ok: false as const, error: `${product.name} is priced on request and cannot be purchased online.` };
     }
-    const variant = line.variantId ? variants.find((v) => v.id === line.variantId && v.productId === product.id && v.isActive) : null;
+    const variant = line.variantId ? variants.find((v: { id: number; productId: number; isActive: boolean }) => v.id === line.variantId && v.productId === product.id && v.isActive) : null;
     if (line.variantId && !variant) {
       return { ok: false as const, error: `The selected option for ${product.name} is no longer available.` };
     }

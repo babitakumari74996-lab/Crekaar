@@ -138,3 +138,11 @@ details[open] .acc-icon { transform: rotate(45deg); }
 @media print {
   header, footer, .no-print { display: none !important; }
 }
+
+/* Move Next.js dev indicator up */
+#__next-build-watcher,
+#__nextjs-build-indicator,
+[class*="nextjs-build"],
+[class*="next-dev-indicator"] {
+  bottom: 80px !important; /* default is usually bottom: 20px */
+}

@@ -29,8 +29,8 @@ const categories = [
   ["Coffee Tables", "coffee-tables", "Product", "living-room", 7034604, "Low tables in solid wood and stone-inspired finishes."],
   ["Dining Room", "dining-room", "Room", "living-room", 7534295, "Dining rooms designed around the table, the light and the gathering."],
   ["Dining Tables", "dining-tables", "Product", "living-room", 7534295, "Solid timber dining tables, sized to your room."],
-  ["Bedroom", "bedroom", "Room", "living-room", 15867752, "Quiet bedrooms with considered storage and soft light."],
-  ["Beds", "beds", "Product", "living-room", 15867752, "Upholstered and timber beds with matching bedside pieces."],
+  ["Bedroom", "bedroom", "Room", "living-room", 11018287, "Quiet bedrooms with considered storage and soft light."],
+  ["Beds", "beds", "Product", "living-room", 271816, "Upholstered and timber beds with matching bedside pieces."],
   ["Wardrobes", "wardrobes", "Product", "living-room", 12277020, "Customised modular wardrobes with internal planning."],
   ["Storage", "storage", "Product", "living-room", 12277014, "Sideboards, consoles and media units for everyday clutter."],
   ["Modular Kitchens", "modular-kitchens", "Room", "living-room", 7535050, "Modular kitchens cut and edge-banded in our own workshop."],
@@ -96,7 +96,7 @@ const products = [
     name: "Saanjh King Bed", slug: "saanjh-king-bed", category: "beds", room: "bedroom", type: "bed",
     short: "An upholstered platform bed with a full-width headboard.",
     description: "Saanjh is a low platform bed with a generously padded headboard. Storage and dimensions can be adapted through a custom enquiry.",
-    price: 92000, stock: 2, status: "in_stock", img: 15867752, img2: 11295731,
+    price: 92000, stock: 2, status: "in_stock", img: 271816, img2: 1743229,
     material: "Hardwood frame, upholstered headboard", colour: "Oat", finish: "Matte", dims: "W 1930 × L 2180 × H 900 mm",
     variants: [["King · Oat", "Oat", "#CFC2AC", 92000, 2], ["King · Olive", "Olive", "#6E7355", 94500, 1], ["Queen · Oat", "Oat", "#CFC2AC", 86000, 0]],
     materials3d: [["Oat bouclé", "#CFC2AC", "0.95", "0"], ["Olive weave", "#6E7355", "0.85", "0"], ["Oak", "#B08A5A", "0.6", "0.05"]],
@@ -169,7 +169,7 @@ const products = [
 const collections = [
   ["The Slow Living Edit", "slow-living-edit", "Living and dining", "Warm neutrals for slower evenings.", [1, 4, 9, 12], 12289388],
   ["Made in the Workshop", "made-in-the-workshop", "Custom furniture", "Pieces cut, shaped and edge-banded in our Amravati workshop.", [3, 5, 8, 10], 7535050],
-  ["Quiet Bedrooms", "quiet-bedrooms", "Bedroom and study", "Soft light, considered storage, unhurried mornings.", [7, 8, 13, 14], 15867752],
+  ["Quiet Bedrooms", "quiet-bedrooms", "Bedroom and study", "Soft light, considered storage, unhurried mornings.", [7, 8, 13, 14], 11018287],
 ];
 
 const portfolio = [

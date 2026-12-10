@@ -42,6 +42,7 @@ export async function CatalogueView(props: CatalogueViewProps) {
     getCatalogueFacets(props.includeDemo),
     getCategories(),
   ]);
+  const typedFacets = facets as { materials: string[]; colours: string[]; rooms: string[]; types: string[] };
   const chips = activeFilterChips(props.searchParams, LABELS);
 
   return (
@@ -93,8 +94,8 @@ export async function CatalogueView(props: CatalogueViewProps) {
           <FilterPanel
             basePath={props.basePath}
             searchParams={props.searchParams}
-            facets={facets}
-            categories={categories.filter((c) => c.slug !== props.fixedCategory).map((c) => ({ name: c.name, slug: c.slug }))}
+            facets={typedFacets}
+            categories={categories.filter((c) => c.slug !== props.fixedCategory).map((c: { name: string; slug: string }) => ({ name: c.name, slug: c.slug }))}
             total={result.total}
             hideCategory={props.hideCategoryFilter}
           />
@@ -135,7 +136,7 @@ export async function CatalogueView(props: CatalogueViewProps) {
                   }
                 />
                 <div className="mt-6 flex flex-wrap gap-2">
-                  {categories.slice(0, 8).map((c) => (
+                  {categories.slice(0, 8).map((c: { name: string; slug: string }) => (
                     <Link key={c.slug} href={`/shop/${c.slug}`} className="border border-ink/15 px-3 py-2 text-xs hover:border-ink">
                       {c.name}
                     </Link>

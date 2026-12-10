@@ -26,7 +26,7 @@ export async function PolicyView({ slug }: { slug: string }) {
                 )}
               </div>
               <div className="prose-crekaar mt-6 whitespace-pre-line">
-                {policy.content.split("\n").map((line, i) =>
+                {policy.content.split("\n").map((line: string, i: number) =>
                   line.startsWith("- ") ? <p key={i}>• {line.slice(2)}</p> : line ? <p key={i}>{line}</p> : <br key={i} />,
                 )}
               </div>

@@ -12,7 +12,6 @@ const LINKS = [
   { href: "/account/addresses", label: "Addresses" },
   { href: "/account#enquiries", label: "Enquiries & consultations" },
   { href: "/account#designs", label: "Saved room designs" },
-  { href: "/wishlist", label: "Wishlist" },
 ];
 
 export default async function AccountLayout({ children }: { children: ReactNode }) {

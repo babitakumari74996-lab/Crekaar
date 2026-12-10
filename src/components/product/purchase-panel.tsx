@@ -24,14 +24,13 @@ const COLOUR_MAP: Record<string, string> = {
 export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Props) {
   const router = useRouter();
   const addLine = useCart((s) => s.addLine);
-  const [variantId, setVariantId] = useState<number | null>(product.variants.find((v) => v.stockQuantity === null || v.stockQuantity > 0)?.id ?? product.variants[0]?.id ?? null);
+  const [variantId, setVariantId] = useState<number | null>(product.variants.find((v: { stockQuantity: number | null; id: number }) => v.stockQuantity === null || v.stockQuantity > 0)?.id ?? product.variants[0]?.id ?? null);
   const [quantity, setQuantity] = useState(1);
-  const variant = product.variants.find((v) => v.id === variantId) ?? null;
+  const variant = product.variants.find((v: { id: number }) => v.id === variantId) ?? null;
   const unitPrice = Number(variant?.price ?? product.price ?? 0);
   const stock = variant ? variant.stockQuantity : product.stockQuantity;
   const soldOut = stock !== null && stock <= 0;
-  const canBuy = !product.pricingOnRequest && product.price !== null && !soldOut;
-  const wished = false; // Wishlist not yet implemented in client store
+  const canBuy = product.price !== null && !soldOut;
   const quoteHref = `/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`;
   const image = variant?.imageUrl ?? images[0]?.url ?? null;
 
@@ -53,7 +52,7 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
 
   function addToCart() {
     if (!canBuy) {
-      router.push(quoteHref);
+      toast("This item is unavailable.", "error");
       return;
     }
     const result = addLine(buildLine());
@@ -62,7 +61,7 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
 
   function buyNow() {
     if (!canBuy) {
-      router.push(quoteHref);
+      toast("This item is unavailable.", "error");
       return;
     }
     window.sessionStorage.setItem("crekaar-buy-now", JSON.stringify(buildLine()));
@@ -111,7 +110,7 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
               Finish / size {variant ? <span className="font-normal normal-case tracking-normal text-graphite/70">— {variant.name}</span> : null}
             </legend>
             <div className="mt-3 flex flex-wrap gap-2">
-              {product.variants.map((v) => {
+              {product.variants.map((v: { id: number; stockQuantity: number | null; name: string; colour: string | null }) => {
                 const out = v.stockQuantity !== null && v.stockQuantity <= 0;
                 return (
                   <button
@@ -161,22 +160,13 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
               +
             </button>
           </div>
-          <Button onClick={addToCart} size="md" className="min-w-40 flex-1" disabled={soldOut && !product.pricingOnRequest}>
-            {product.pricingOnRequest ? "Request a quote" : soldOut ? "Unavailable" : "Add to cart"}
+          <Button onClick={addToCart} size="md" variant="brass" className="min-w-40 flex-1" disabled={soldOut}>
+            {soldOut ? "Unavailable" : "Add to cart"}
           </Button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <Button variant="secondary" onClick={buyNow} className="flex-1">
-            {product.pricingOnRequest ? "Request a quote" : "Buy now"}
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => {
-              toast("Wishlist feature coming soon!", "info");
-            }}
-            className="border border-ink/20 px-4"
-          >
-            ♡ Wishlist
+            Buy now
           </Button>
           <Button variant="ghost" onClick={share} className="border border-ink/20 px-4">Share</Button>
         </div>
@@ -221,7 +211,9 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
             <p className="truncate text-xs font-medium">{product.name}</p>
             <Price price={variant?.price ?? product.price} pricingOnRequest={product.pricingOnRequest} size="sm" />
           </div>
-          <Button onClick={addToCart} size="sm" className="shrink-0">{product.pricingOnRequest ? "Request quote" : "Add to cart"}</Button>
+          <Button onClick={addToCart} size="sm" variant="brass" className="shrink-0" disabled={soldOut}>
+            {soldOut ? "Unavailable" : "Add to cart"}
+          </Button>
         </div>
       </div>
       <div className="h-16 lg:hidden" aria-hidden />

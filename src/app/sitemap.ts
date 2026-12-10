@@ -15,8 +15,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let projectPaths: string[] = [];
   try {
     const [categories, collections, projects] = await Promise.all([getCategories(), getCollections(), getPortfolioProjects()]);
-    dynamicPaths = [...categories.map((c) => `/shop/${c.slug}`), ...collections.map((c) => `/collections/${c.slug}`)];
-    projectPaths = projects.map((p) => `/portfolio/${p.slug}`);
+    dynamicPaths = [...categories.map((c: { slug: string }) => `/shop/${c.slug}`), ...collections.map((c: { slug: string }) => `/collections/${c.slug}`)];
+    projectPaths = projects.map((p: { slug: string }) => `/portfolio/${p.slug}`);
   } catch {
     dynamicPaths = [];
   }

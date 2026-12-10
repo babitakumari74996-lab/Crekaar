@@ -69,20 +69,19 @@ export default async function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
 
       {/* 7.1 Hero */}
-      <section className="relative isolate flex min-h-[78vh] items-end overflow-hidden bg-ink lg:min-h-[88vh]">
+      <section className="relative isolate flex min-h-[90vh] items-end overflow-hidden bg-ink lg:min-h-[88vh]">
         <ImageWithFallback
           src={HERO}
           alt="Warm minimal living room with a sectional sofa and round centre table"
           width={2000}
           height={1300}
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-85"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-85 lg:opacity-85"
           fetchPriority="high"
         />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/85 via-ink/35 to-ink/10" />
-        <div className="container-editorial w-full pb-14 pt-32 md:pb-20">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/5 lg:from-ink/85 lg:via-ink/35 lg:to-ink/10" />
+        <div className="container-editorial w-full pb-16 pt-32 md:pb-20 lg:pb-14 lg:pt-32">
           <div className="max-w-3xl text-ivory">
-            <p className="eyebrow text-brass">Crekaar Interiors &amp; Architects</p>
-            <h1 className="mt-5 text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.02]">
+            <h1 className="text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.02]">
               Simplify your home,
               <br />
               without the hassle.
@@ -91,14 +90,16 @@ export default async function HomePage() {
               Architecture, complete interiors and custom furniture — designed, prototyped in 3D and manufactured in our own
               Amravati workshop.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <ButtonLink href="/shop" variant="brass" size="lg">
-                Shop now
-              </ButtonLink>
-              <ButtonLink href="/custom-designs" variant="secondary" size="lg" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10">
-                Explore custom designs
-              </ButtonLink>
-              <Link href="/consultation" className="link-underline px-2 py-3 text-sm text-ivory/85">
+            <div className="mt-4 flex flex-col items-start gap-2">
+              <div className="flex items-center gap-2">
+                <ButtonLink href="/shop" variant="brass" size="md">
+                  Shop now
+                </ButtonLink>
+                <ButtonLink href="/custom-designs" variant="secondary" size="sm" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10">
+                  Explore custom designs
+                </ButtonLink>
+              </div>
+              <Link href="/consultation" className="link-underline px-2 py-1 text-xs text-ivory/85 whitespace-nowrap">
                 Book a consultation →
               </Link>
             </div>
@@ -106,8 +107,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 7.2 Trust strip */}
-      <section aria-label="Crekaar at a glance" className="border-b border-ink/10 bg-paper">
+      {/* 7.2 Trust strip - hidden on mobile, visible on desktop */}
+      <section aria-label="Crekaar at a glance" className="hidden lg:block border-b border-ink/10 bg-paper">
         <div className="container-editorial grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4 md:divide-x md:divide-ink/10">
           {[
             { value: `${settings.google_rating} ★`, label: `${settings.google_review_count} Google reviews` },

@@ -153,7 +153,7 @@ export function GlobalChrome({ whatsappNumber, phoneDisplay }: { whatsappNumber:
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Chat with Crekaar on WhatsApp at ${phoneDisplay}`}
-        className="fixed bottom-5 right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] shadow-xl transition hover:bg-[#1DB954] hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]"
+        className="fixed bottom-10 right-4 z-40 flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] shadow-xl transition hover:bg-[#1DB954] hover:shadow-[0_0_20px_rgba(37,211,102,0.4)]"
       >
         <svg aria-hidden width="28" height="28" viewBox="0 0 24 24" fill="none">
           <circle cx="12" cy="12" r="12" fill="#25D366" />

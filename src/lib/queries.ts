@@ -88,10 +88,10 @@ async function attachImagesAndVariants(rows: Omit<ProductCardData, "images" | "v
     ]);
     return rows.map((row) => ({
       ...row,
-      images: images.filter((i) => i.productId === row.id).map((i) => ({ url: i.url, alt: i.alt })),
+      images: images.filter((i: { productId: number; url: string; alt: string }) => i.productId === row.id).map((i: { url: string; alt: string }) => ({ url: i.url, alt: i.alt })),
       variants: variants
-        .filter((v) => v.productId === row.id && v.isActive)
-        .map((v) => ({ id: v.id, name: v.name, colour: v.colour, price: v.price, stockQuantity: v.stockQuantity, imageUrl: v.imageUrl })),
+        .filter((v: { productId: number; isActive: boolean; id: number; name: string | null; colour: string | null; price: string | null; stockQuantity: number | null; imageUrl: string | null }) => v.productId === row.id && v.isActive)
+        .map((v: { id: number; name: string | null; colour: string | null; price: string | null; stockQuantity: number | null; imageUrl: string | null }) => ({ id: v.id, name: v.name ?? "", colour: v.colour, price: v.price, stockQuantity: v.stockQuantity, imageUrl: v.imageUrl })),
     }));
   } catch {
     return rows.map((row) => ({ ...row, images: [], variants: [] }));
@@ -120,7 +120,7 @@ async function safeQueryWithMock<T>(queryFn: () => Promise<T>, mockData: T | (()
     return await queryFn();
   } catch (e) {
     if (isDbError(e)) {
-      return typeof mockData === "function" ? mockData() : mockData;
+      return typeof mockData === "function" ? (mockData as () => T)() : mockData;
     }
     throw e;
   }
@@ -222,9 +222,9 @@ export async function getCatalogueFacets(includeDemo: boolean) {
       .from(t.products)
       .where(and(...conditions));
     const unique = (key: "material" | "colour" | "roomType" | "productType") =>
-      Array.from(new Set(rows.map((r) => r[key]).filter((v): v is string => Boolean(v)))).sort();
+      Array.from(new Set(rows.map((r: { material: string | null; colour: string | null; roomType: string | null; productType: string | null }) => r[key]).filter((v: string | null): v is string => Boolean(v)))).sort();
     return { materials: unique("material"), colours: unique("colour"), rooms: unique("roomType"), types: unique("productType") };
-  }, { materials: [], colours: [], rooms: [], types: [] });
+  }, { materials: [] as string[], colours: [] as string[], rooms: [] as string[], types: [] as string[] });
 }
 
 export async function getProductBySlug(slug: string, includeDemo: boolean) {
@@ -249,16 +249,16 @@ export async function getProductBySlug(slug: string, includeDemo: boolean) {
         .where(and(eq(t.reviews.productId, row.product.id), eq(t.reviews.isPublished, true)))
         .orderBy(desc(t.reviews.createdAt)),
     ]);
-    const publishedReviews = reviews.filter((r) => includeDemo || !r.isDemo);
+    const publishedReviews = reviews.filter((r: { isDemo: boolean; rating: number }) => includeDemo || !r.isDemo);
     const ratingAvg = publishedReviews.length
-      ? publishedReviews.reduce((sum, r) => sum + r.rating, 0) / publishedReviews.length
+      ? publishedReviews.reduce((sum: number, r: { rating: number }) => sum + r.rating, 0) / publishedReviews.length
       : null;
     return {
       ...row.product,
       categoryName: row.categoryName,
       categorySlug: row.categorySlug,
       images,
-      variants: variants.filter((v) => v.isActive),
+      variants: variants.filter((v: { isActive: boolean }) => v.isActive),
       materials3d,
       reviews: publishedReviews,
       ratingAvg,
@@ -363,10 +363,10 @@ export async function getRoomScenes(includeDemo: boolean) {
     if (!includeDemo) conditions.push(eq(t.roomScenes.isDemo, false));
     const scenes = await db.select().from(t.roomScenes).where(and(...conditions)).orderBy(asc(t.roomScenes.id));
     const objects = scenes.length
-      ? await db.select().from(t.roomSceneObjects).where(inArray(t.roomSceneObjects.sceneId, scenes.map((s) => s.id))).orderBy(asc(t.roomSceneObjects.sortOrder))
+      ? await db.select().from(t.roomSceneObjects).where(inArray(t.roomSceneObjects.sceneId, scenes.map((s: { id: number }) => s.id))).orderBy(asc(t.roomSceneObjects.sortOrder))
       : [];
-    return scenes.map((scene) => ({ ...scene, objects: objects.filter((o) => o.sceneId === scene.id) }));
-  }, []);
+    return scenes.map((scene: { id: number }) => ({ ...scene, objects: objects.filter((o: { sceneId: number }) => o.sceneId === scene.id) }));
+  }, [] as { id: number; objects: unknown[] }[]);
 }
 
 export async function searchProducts(q: string, includeDemo: boolean, limit = 6) {

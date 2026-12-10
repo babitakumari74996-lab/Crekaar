@@ -48,7 +48,7 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
       className="group relative flex flex-col"
       style={{ animationDelay: `${Math.min(index, 8) * 45}ms` }}
     >
-      <div className="relative overflow-hidden bg-stone-soft">
+      <div className="relative overflow-hidden bg-stone-soft rounded-xl">
         <Link href={`/product/${product.slug}`} className="card-media block aspect-[4/5] w-full" aria-label={product.name}>
           {primary ? (
             <ImageWithFallback
@@ -57,9 +57,7 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
               width={800}
               height={1000}
               loading="lazy"
-              className={cn("h-full w-full object-cover", secondary && "transition-opacity duration-500 group-hover:opacity-0")}
-              productSlug={product.slug}
-              productName={product.name}
+              className={cn("h-full w-full object-cover rounded-xl", secondary && "transition-opacity duration-500 group-hover:opacity-0")}
             />
           ) : (
             <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-graphite/50">
@@ -73,32 +71,39 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
               width={800}
               height={1000}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              productSlug={product.slug}
-              productName={product.name}
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100 rounded-xl"
             />
           ) : null}
         </Link>
 
-        <div className="pointer-events-none absolute left-3 top-3 flex flex-col items-start gap-1.5">
-          {product.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
-          {product.isBestseller ? <Badge tone="brass">Bestseller</Badge> : null}
-          {product.stockStatus === "made_to_order" ? <Badge>Made to order</Badge> : null}
-        </div>
-
-        <div className="absolute right-2.5 top-2.5 flex flex-col gap-2">
-          <button
-            type="button"
-            onClick={() => setQuickView(true)}
-            aria-label={`Quick view ${product.name}`}
-            className="flex h-11 w-11 items-center justify-center border border-ink/10 bg-paper/90 text-[0.6rem] font-semibold uppercase tracking-[0.08em] backdrop-blur transition hover:bg-paper"
-          >
-            View
-          </button>
+        {/* Mobile: Name, Price, Add to Cart below image */}
+        <div className="block md:hidden p-3">
+          <h3 className="font-display text-[1.1rem] leading-snug">
+            <Link href={`/product/${product.slug}`} className="link-underline">
+              {product.name}
+            </Link>
+          </h3>
+          <Price price={product.price} compareAt={product.compareAtPrice} pricingOnRequest={product.pricingOnRequest} size="sm" className="mt-1" />
+          <div className="mt-2">
+            {canBuy ? (
+              <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
+                Add to cart
+              </Button>
+            ) : (
+              <ButtonLink
+                href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`}
+                size="sm"
+                variant="secondary"
+                className="w-full rounded-full"
+              >
+                Request a quote
+              </ButtonLink>
+            )}
+          </div>
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col pt-3.5">
+      <div className="hidden md:flex md:flex-1 md:flex-col md:pt-3.5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="eyebrow text-[0.6rem] text-graphite/60">{product.categoryName ?? "Crekaar"}</p>
@@ -123,9 +128,9 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
             <span className="text-[0.68rem] text-graphite/60">{product.variants.length} finishes</span>
           </div>
         ) : null}
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-3">
           {canBuy ? (
-            <Button size="sm" variant="secondary" onClick={addToCart} className="flex-1">
+            <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
               Add to cart
             </Button>
           ) : (
@@ -133,14 +138,11 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
               href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`}
               size="sm"
               variant="secondary"
-              className="flex-1"
+              className="w-full rounded-full"
             >
               Request a quote
             </ButtonLink>
           )}
-          <ButtonLink href={`/product/${product.slug}`} size="sm" variant="primary" className="flex-1">
-            View
-          </ButtonLink>
         </div>
       </div>
 
@@ -182,19 +184,16 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-graphite">{product.shortDescription}</p>
                 {product.isDemo ? <p className="mt-3 text-xs text-clay">DEMO catalogue entry. Price and availability are placeholders.</p> : null}
-                <div className="mt-6 space-y-2">
+                <div className="mt-6">
                   {canBuy ? (
-                    <Button onClick={() => { addToCart(); setQuickView(false); }} className="w-full">
+                    <Button onClick={() => { addToCart(); setQuickView(false); }} className="w-full rounded-full">
                       Add to cart
                     </Button>
                   ) : (
-                    <ButtonLink href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`} className="w-full">
+                    <ButtonLink href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`} className="w-full rounded-full">
                       Request a quote
                     </ButtonLink>
                   )}
-                  <ButtonLink href={`/product/${product.slug}`} variant="secondary" className="w-full">
-                    Full product details
-                  </ButtonLink>
                 </div>
               </div>
             </div>
