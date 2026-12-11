@@ -113,12 +113,12 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
               +
             </button>
           </div>
-          <Button onClick={addToCart} size="md" variant="brass" className="min-w-40 flex-1" disabled={soldOut}>
+          <Button onClick={addToCart} size="md" variant="brass" className="min-w-40 flex-1 hidden lg:flex" disabled={soldOut}>
             {soldOut ? "Unavailable" : "Add to cart"}
           </Button>
         </div>
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button variant="secondary" onClick={buyNow} className="flex-1">
+          <Button variant="secondary" onClick={buyNow} className="flex-1 hidden lg:flex">
             Buy now
           </Button>
           <Button variant="ghost" onClick={share} className="border border-ink/20 px-4">Share</Button>

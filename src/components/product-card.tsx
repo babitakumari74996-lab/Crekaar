@@ -85,20 +85,9 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
           </h3>
           <Price price={product.price} compareAt={product.compareAtPrice} pricingOnRequest={product.pricingOnRequest} size="sm" className="mt-1" />
           <div className="mt-2">
-            {canBuy ? (
-              <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
-                Add to cart
-              </Button>
-            ) : (
-              <ButtonLink
-                href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`}
-                size="sm"
-                variant="secondary"
-                className="w-full rounded-full"
-              >
-                Request a quote
-              </ButtonLink>
-            )}
+            <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
+              Add to cart
+            </Button>
           </div>
         </div>
       </div>
@@ -129,20 +118,9 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
           </div>
         ) : null}
         <div className="mt-3">
-          {canBuy ? (
-            <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
-              Add to cart
-            </Button>
-          ) : (
-            <ButtonLink
-              href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`}
-              size="sm"
-              variant="secondary"
-              className="w-full rounded-full"
-            >
-              Request a quote
-            </ButtonLink>
-          )}
+          <Button size="sm" variant="secondary" onClick={addToCart} className="w-full rounded-full">
+            Add to cart
+          </Button>
         </div>
       </div>
 
@@ -184,15 +162,9 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-graphite">{product.shortDescription}</p>
                 <div className="mt-6">
-                  {canBuy ? (
-                    <Button onClick={() => { addToCart(); setQuickView(false); }} className="w-full rounded-full">
-                      Add to cart
-                    </Button>
-                  ) : (
-                    <ButtonLink href={`/custom-designs?type=${product.productType ?? "other"}&product=${product.slug}`} className="w-full rounded-full">
-                      Request a quote
-                    </ButtonLink>
-                  )}
+                  <Button onClick={() => { addToCart(); setQuickView(false); }} className="w-full rounded-full">
+                    Add to cart
+                  </Button>
                 </div>
               </div>
             </div>
