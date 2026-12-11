@@ -1,4 +1,5 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { and, asc, desc, eq, gte, ilike, inArray, isNotNull, lte, ne, or, sql, type SQL } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
@@ -227,6 +228,15 @@ export async function getCatalogueFacets(includeDemo: boolean) {
   }, { materials: [] as string[], colours: [] as string[], rooms: [] as string[], types: [] as string[] });
 }
 
+// Cached function for homepage bestsellers
+export const getBestsellers = unstable_cache(
+  async (includeDemo: boolean) => {
+    return getCatalogue({ bestsellersOnly: true, pageSize: 8, includeDemo, sort: "featured" });
+  },
+  ["bestsellers"],
+  { revalidate: 60, tags: ["products"] }
+);
+
 export async function getProductBySlug(slug: string, includeDemo: boolean) {
   return safeQueryWithMock(async () => {
     const conditions: SQL[] = [eq(t.products.slug, slug), eq(t.products.isPublished, true)];
@@ -284,11 +294,15 @@ export async function getRelatedProducts(product: { id: number; categoryId: numb
   }, mockProducts.filter(p => p.id !== product.id).slice(0, limit));
 }
 
-export async function getCategories() {
-  return safeQueryWithMock(async () => {
-    return db.select().from(t.categories).where(eq(t.categories.isEnabled, true)).orderBy(asc(t.categories.sortOrder));
-  }, mockCategories);
-}
+export const getCategories = unstable_cache(
+  async () => {
+    return safeQueryWithMock(async () => {
+      return db.select().from(t.categories).where(eq(t.categories.isEnabled, true)).orderBy(asc(t.categories.sortOrder));
+    }, mockCategories);
+  },
+  ["categories"],
+  { revalidate: 60, tags: ["categories"] }
+);
 
 export async function getCategoryBySlug(slug: string) {
   return safeQueryWithMock(async () => {
@@ -297,13 +311,17 @@ export async function getCategoryBySlug(slug: string) {
   }, mockCategories.find(c => c.slug === slug) ?? null);
 }
 
-export async function getCollections(onlyFeatured = false) {
-  return safeQueryWithMock(async () => {
-    const conditions: SQL[] = [eq(t.collections.isPublished, true)];
-    if (onlyFeatured) conditions.push(eq(t.collections.isFeatured, true));
-    return db.select().from(t.collections).where(and(...conditions)).orderBy(asc(t.collections.sortOrder));
-  }, onlyFeatured ? mockCollections.filter(c => c.isFeatured) : mockCollections);
-}
+export const getCollections = unstable_cache(
+  async (onlyFeatured = false) => {
+    return safeQueryWithMock(async () => {
+      const conditions: SQL[] = [eq(t.collections.isPublished, true)];
+      if (onlyFeatured) conditions.push(eq(t.collections.isFeatured, true));
+      return db.select().from(t.collections).where(and(...conditions)).orderBy(asc(t.collections.sortOrder));
+    }, onlyFeatured ? mockCollections.filter(c => c.isFeatured) : mockCollections);
+  },
+  ["collections"],
+  { revalidate: 60, tags: ["collections"] }
+);
 
 export async function getCollectionBySlug(slug: string) {
   return safeQueryWithMock(async () => {
@@ -312,14 +330,18 @@ export async function getCollectionBySlug(slug: string) {
   }, mockCollections.find(c => c.slug === slug) ?? null);
 }
 
-export async function getPortfolioProjects(category?: string, includeDemo = true) {
-  return safeQueryWithMock(async () => {
-    const conditions: SQL[] = [eq(t.portfolioProjects.isPublished, true)];
-    if (category) conditions.push(eq(t.portfolioProjects.category, category));
-    if (!includeDemo) conditions.push(eq(t.portfolioProjects.isDemo, false));
-    return db.select().from(t.portfolioProjects).where(and(...conditions)).orderBy(asc(t.portfolioProjects.sortOrder));
-  }, mockPortfolio);
-}
+export const getPortfolioProjects = unstable_cache(
+  async (category?: string, includeDemo = true) => {
+    return safeQueryWithMock(async () => {
+      const conditions: SQL[] = [eq(t.portfolioProjects.isPublished, true)];
+      if (category) conditions.push(eq(t.portfolioProjects.category, category));
+      if (!includeDemo) conditions.push(eq(t.portfolioProjects.isDemo, false));
+      return db.select().from(t.portfolioProjects).where(and(...conditions)).orderBy(asc(t.portfolioProjects.sortOrder));
+    }, mockPortfolio);
+  },
+  ["portfolio-projects"],
+  { revalidate: 60, tags: ["portfolio"] }
+);
 
 export async function getPortfolioProject(slug: string) {
   return safeQueryWithMock(async () => {
@@ -336,13 +358,17 @@ export async function getPortfolioProject(slug: string) {
   }, mockPortfolio.find(p => p.slug === slug) ?? null);
 }
 
-export async function getTestimonials(includeDemo: boolean) {
-  return safeQueryWithMock(async () => {
-    const conditions: SQL[] = [eq(t.testimonials.isPublished, true)];
-    if (!includeDemo) conditions.push(eq(t.testimonials.isDemo, false));
-    return db.select().from(t.testimonials).where(and(...conditions)).orderBy(asc(t.testimonials.sortOrder));
-  }, mockTestimonials);
-}
+export const getTestimonials = unstable_cache(
+  async (includeDemo: boolean) => {
+    return safeQueryWithMock(async () => {
+      const conditions: SQL[] = [eq(t.testimonials.isPublished, true)];
+      if (!includeDemo) conditions.push(eq(t.testimonials.isDemo, false));
+      return db.select().from(t.testimonials).where(and(...conditions)).orderBy(asc(t.testimonials.sortOrder));
+    }, mockTestimonials);
+  },
+  ["testimonials"],
+  { revalidate: 60, tags: ["testimonials"] }
+);
 
 export async function getPolicies() {
   return safeQueryWithMock(async () => {

@@ -6,12 +6,13 @@ import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Badge, ButtonLink, SectionHeading } from "@/components/ui";
 import { ImageWithFallback } from "@/components/image-with-fallback";
 import { PROCESS_STEPS, SERVICES, VALUES, FAQS } from "@/lib/content";
-import { getCatalogue, getCategories, getCollections, getPortfolioProjects, getTestimonials } from "@/lib/queries";
+import { getCatalogue, getCategories, getCollections, getPortfolioProjects, getTestimonials, getBestsellers } from "@/lib/queries";
 import { getSettings } from "@/lib/settings";
 import { whatsappHref } from "@/lib/utils";
 import { WHATSAPP_MESSAGES } from "@/lib/toast";
 
-export const dynamic = "force-dynamic";
+// Revalidate every 60 seconds for ISR (Incremental Static Regeneration)
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Crekaar — Architecture, Interiors & Custom Furniture",
@@ -28,7 +29,7 @@ export default async function HomePage() {
   const [collections, categories, bestsellers, portfolio, testimonials] = await Promise.all([
     getCollections(true),
     getCategories(),
-    getCatalogue({ bestsellersOnly: true, pageSize: 12, includeDemo, sort: "featured" }),
+    getBestsellers(includeDemo),
     getPortfolioProjects(undefined, includeDemo),
     getTestimonials(includeDemo),
   ]);
@@ -80,7 +81,7 @@ export default async function HomePage() {
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/40 to-ink/5 lg:from-ink/85 lg:via-ink/35 lg:to-ink/10" />
         <div className="container-editorial w-full pb-16 pt-32 md:pb-20 lg:pb-14 lg:pt-32">
-          <div className="max-w-3xl text-ivory">
+          <div className="max-w-3xl text-ivory -ml-2 sm:ml-0">
             <h1 className="text-[clamp(2.4rem,6vw,4.8rem)] leading-[1.02]">
               Simplify your home,
               <br />
@@ -91,11 +92,11 @@ export default async function HomePage() {
               Amravati workshop.
             </p>
             <div className="mt-4 flex flex-col items-start gap-2">
-              <div className="flex flex-col sm:flex-row gap-2">
-                <ButtonLink href="/shop" variant="brass" size="md">
+              <div className="flex items-center gap-2">
+                <ButtonLink href="/shop" variant="brass" size="sm" className="px-4 py-2 whitespace-nowrap">
                   Shop now
                 </ButtonLink>
-                <ButtonLink href="/custom-designs" variant="secondary" size="sm" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10 truncate">
+                <ButtonLink href="/custom-designs" variant="secondary" size="sm" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10 px-2 py-1 text-[0.65rem] whitespace-nowrap sm:px-3 sm:py-2 sm:text-sm">
                   Explore custom designs
                 </ButtonLink>
               </div>

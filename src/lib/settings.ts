@@ -1,5 +1,5 @@
 import "server-only";
-import { cache } from "react";
+import { unstable_cache } from "next/cache";
 import { db } from "@/db";
 import { siteSettings } from "@/db/schema";
 import { sql } from "drizzle-orm";
@@ -36,16 +36,20 @@ const DEFAULTS: Settings = {
   founder_two: "Akshay Jadhao — Founder",
 };
 
-export const getSettings = cache(async (): Promise<Settings> => {
-  try {
-    const rows = await db.select().from(siteSettings);
-    const map: Settings = { ...DEFAULTS };
-    for (const row of rows) map[row.key] = row.value;
-    return map;
-  } catch {
-    return { ...DEFAULTS };
-  }
-});
+export const getSettings = unstable_cache(
+  async (): Promise<Settings> => {
+    try {
+      const rows = await db.select().from(siteSettings);
+      const map: Settings = { ...DEFAULTS };
+      for (const row of rows) map[row.key] = row.value;
+      return map;
+    } catch {
+      return { ...DEFAULTS };
+    }
+  },
+  ["settings"],
+  { revalidate: 60, tags: ["settings"] }
+);
 
 export async function updateSettings(entries: Record<string, string>) {
   for (const [key, value] of Object.entries(entries)) {
