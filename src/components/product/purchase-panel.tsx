@@ -159,17 +159,15 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-ink/15 bg-ivory/98 px-4 py-3 backdrop-blur lg:hidden">
-        <div className="flex items-center justify-between gap-3">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-medium">{product.name}</p>
-            <Price price={variant?.price ?? product.price} pricingOnRequest={product.pricingOnRequest} size="sm" />
-          </div>
-          <Button onClick={addToCart} size="sm" variant="brass" className="shrink-0" disabled={soldOut}>
+        <div className="flex gap-2">
+          <Button onClick={addToCart} size="sm" variant="secondary" className="flex-1 min-h-11" disabled={soldOut}>
             {soldOut ? "Unavailable" : "Add to cart"}
+          </Button>
+          <Button onClick={buyNow} size="sm" className="flex-1 min-h-11 bg-ink text-ivory hover:bg-ink/90" disabled={soldOut}>
+            Buy now
           </Button>
         </div>
       </div>
-      <div className="h-16 lg:hidden" aria-hidden />
     </>
   );
 }

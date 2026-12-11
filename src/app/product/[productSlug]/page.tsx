@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
         </section>
       ) : null}
 
-      <section className="container-editorial grid gap-10 py-12 lg:grid-cols-12">
+      <section className="container-editorial grid gap-10 pt-0 pb-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <div className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
             <p className="whitespace-pre-line">{product.description}</p>
