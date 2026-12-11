@@ -91,11 +91,11 @@ export default async function HomePage() {
               Amravati workshop.
             </p>
             <div className="mt-4 flex flex-col items-start gap-2">
-              <div className="flex items-center gap-2">
-                <ButtonLink href="/shop" variant="brass" size="md">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
+                <ButtonLink href="/shop" variant="brass" size="md" className="w-full sm:w-auto">
                   Shop now
                 </ButtonLink>
-                <ButtonLink href="/custom-designs" variant="secondary" size="sm" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10">
+                <ButtonLink href="/custom-designs" variant="secondary" size="sm" className="border-ivory/40 text-ivory hover:border-ivory hover:bg-ivory/10 w-full sm:w-auto truncate">
                   Explore custom designs
                 </ButtonLink>
               </div>
