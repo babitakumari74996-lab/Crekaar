@@ -65,7 +65,6 @@ export function ProductForm({
   return (
     <form action={action} className="space-y-8" noValidate>
       {product?.id ? <input type="hidden" name="id" value={product.id} /> : null}
-      {product?.isDemo ? <p className="border border-clay/30 bg-clay/5 p-2 text-xs text-clay">DEMO product — replace or delete before launch.</p> : null}
 
       <section className="grid gap-4 border border-ink/10 bg-paper p-4 sm:grid-cols-2">
         <h2 className="font-display text-lg sm:col-span-2">Basics</h2>

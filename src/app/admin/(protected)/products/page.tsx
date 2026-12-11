@@ -3,7 +3,7 @@ import { asc, eq, ilike, or } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { productRowAction } from "@/app/actions/admin";
-import { DemoBadge } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import { formatINR } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -47,7 +47,7 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
                 <td className="px-3 py-2">
                   <div className="flex flex-wrap items-center gap-2">
                     <Link href={`/admin/products/${product.id}/edit`} className="font-medium underline">{product.name}</Link>
-                    {product.isDemo ? <DemoBadge /> : null}
+                    {product.isDemo ? <Badge tone="clay" className="ml-2">DEMO</Badge> : null}
                   </div>
                   <span className="text-[0.65rem] text-graphite/60">{product.sku ?? "no SKU"} · /{product.slug}</span>
                 </td>

@@ -4,7 +4,7 @@ import { db } from "@/db";
 import * as t from "@/db/schema";
 import { ORDER_STATUSES } from "@/lib/order-status";
 import { formatDateTime, formatINR } from "@/lib/utils";
-import { DemoBadge } from "@/components/ui";
+import { Badge } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +52,7 @@ export default async function AdminOrdersPage({ searchParams }: { searchParams: 
               <tr key={order.id}>
                 <td className="px-3 py-2">
                   <Link href={`/admin/orders/${order.id}`} className="underline">{order.orderNumber}</Link>
-                  {order.isDemo ? <span className="ml-2"><DemoBadge /></span> : null}
+                  {order.isDemo ? <Badge tone="clay" className="ml-2">DEMO</Badge> : null}
                 </td>
                 <td className="px-3 py-2 text-xs">{order.customerName}<span className="block text-graphite/60">{order.phone}</span></td>
                 <td className="px-3 py-2 text-xs">{formatDateTime(order.createdAt)}</td>

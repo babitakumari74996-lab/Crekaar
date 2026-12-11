@@ -108,8 +108,6 @@ export default async function CheckoutSuccessPage({ params }: { params: Promise<
           <p className="mt-2 text-xs text-graphite/60">Carrier tracking is AWAITING CONFIGURATION. Internal status is shown above.</p>
         </div>
 
-        {order.isDemo ? <Badge tone="clay" className="mt-4">DEMO order data</Badge> : null}
-
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={whatsappHref(WHATSAPP_MESSAGES.order(order.orderNumber), settings.whatsapp_number)}

@@ -420,7 +420,6 @@ export function CheckoutForm({ razorpayEnabled, codEnabled, guestAllowed, signed
                   <p className="text-sm font-medium">{line.name}</p>
                   {line.variantName ? <p className="text-xs text-graphite/70">{line.variantName}</p> : null}
                   <p className="text-xs text-graphite/70">Qty {line.quantity}</p>
-                  {line.isDemo ? <Badge tone="clay" className="mt-1">DEMO</Badge> : null}
                 </div>
                 <p className="text-sm tabular-nums">{formatINR(line.unitPrice * line.quantity)}</p>
               </li>

@@ -68,7 +68,6 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
                     <h2 className="mt-1 font-display text-xl group-hover:text-brass-deep">{project.title}</h2>
                     {project.description ? <p className="mt-1 line-clamp-2 text-sm text-graphite">{project.description}</p> : null}
                   </div>
-                  {project.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
                 </div>
               </Link>
             </article>

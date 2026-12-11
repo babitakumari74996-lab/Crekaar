@@ -158,7 +158,6 @@ export default async function HomePage() {
                 ) : null}
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-5 text-ivory md:p-6">
-                  {collection.isDemo ? <Badge tone="clay" className="mb-2">DEMO</Badge> : null}
                   <p className="font-display text-[1.6rem] leading-tight">{collection.name}</p>
                   {collection.tagline ? <p className="mt-1 text-sm text-ivory/80">{collection.tagline}</p> : null}
                   <span className="mt-3 inline-block text-[0.68rem] uppercase tracking-[0.16em] underline">View the edit</span>
@@ -183,7 +182,7 @@ export default async function HomePage() {
             body="Pieces with a configured price can be added to your cart. Anything marked Pricing on Request moves into the custom enquiry flow instead."
             action={<Link href="/shop" className="link-underline text-xs uppercase tracking-[0.16em]">Shop all →</Link>}
           />
-          <div className="stagger mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
+          <div className="stagger mt-10 min-w-0 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 xl:grid-cols-4">
             {safeBestsellers.items.slice(0, 8).map((product, i) => (
               <ProductCard key={product.id} product={product} index={i} />
             ))}
@@ -199,7 +198,7 @@ export default async function HomePage() {
       {/* 7.5 Shop by category */}
       <section className="container-editorial py-20 md:py-28">
         <SectionHeading eyebrow="Shop by category" title="Rooms, then pieces" body="Start from the room you are working on, or go straight to the piece." />
-        <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="mt-10 min-w-0 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {categoryTiles.map((category) => (
             <Link key={category.id} href={`/shop/${category.slug}`} className="group">
               <div className="card-media aspect-square overflow-hidden rounded-full bg-stone-soft">
@@ -333,7 +332,6 @@ export default async function HomePage() {
                   <p className="text-[0.65rem] uppercase tracking-[0.16em] text-graphite/60">{project.category}</p>
                   <p className="mt-1 font-display text-xl group-hover:text-brass-deep">{project.title}</p>
                 </div>
-                {project.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
               </div>
             </Link>
           ))}
@@ -356,8 +354,7 @@ export default async function HomePage() {
             </p>
             <p className="mt-2 text-sm text-graphite">{settings.google_review_count} Google reviews</p>
             <p className="mt-6 text-sm leading-relaxed text-graphite/80">
-              Verified public rating. We do not publish invented testimonials; demo entries are labelled DEMO and are hidden
-              when demo mode is switched off.
+              Verified public rating. We do not publish invented testimonials.
             </p>
           </div>
           <div className="lg:col-span-8">
@@ -367,7 +364,6 @@ export default async function HomePage() {
                   <li key={item.id} className="border border-ink/10 bg-ivory p-6">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-brass" aria-label={`${item.rating} out of 5`}>{"★".repeat(item.rating)}</span>
-                      {item.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
                     </div>
                     <p className="mt-3 text-sm leading-relaxed text-graphite">“{item.quote}”</p>
                     <p className="mt-4 text-[0.65rem] uppercase tracking-[0.14em] text-graphite/60">

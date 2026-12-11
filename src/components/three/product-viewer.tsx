@@ -371,9 +371,7 @@ export function ProductViewer({ productName, productType, materials, posterUrl, 
             <div className="absolute right-3 top-1/2 -translate-y-1/2 rotate-90 text-[0.6rem] uppercase tracking-[0.1em] text-graphite">Height</div>
           </div>
         ) : null}
-        <p className="absolute bottom-3 left-3 border border-ink/15 bg-ivory/85 px-2 py-1 text-[0.55rem] uppercase tracking-[0.14em] text-clay">
-          DEMO 3D proxy · not a production model
-        </p>
+
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-2">

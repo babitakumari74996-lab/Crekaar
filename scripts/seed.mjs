@@ -44,8 +44,8 @@ const products = [
     description: "The Aster is a deep three-seater proportioned for long evenings. Solid hardwood frame, high-resilience foam, and a tailored cover finished in our workshop. Shown in demo upholstery.",
     price: 84500, compare: 96000, stock: 4, status: "in_stock", img: 20337842, img2: 12289388,
     material: "Solid hardwood frame, woven upholstery", colour: "Sand", finish: "Matte", dims: "W 2260 × D 940 × H 780 mm",
-    variants: [["Sand weave", "Sand", "#C9B79A", 84500, 4], ["Olive weave", "Olive", "#6E7355", 86900, 2], ["Stone bouclé", "Stone", "#B8AFA2", 89500, 0]],
-    materials3d: [["Sand weave", "#C9B79A", "0.85", "0.02"], ["Olive weave", "#6E7355", "0.85", "0.02"], ["Stone bouclé", "#B8AFA2", "0.95", "0"]],
+    variants: [["Variant 1", "Sand", "#C9B79A", 84500, 4], ["Variant 2", "Olive", "#6E7355", 86900, 2], ["Variant 3", "Stone", "#B8AFA2", 89500, 0]],
+    materials3d: [["Variant 1", "#C9B79A", "0.85", "0.02"], ["Variant 2", "#6E7355", "0.85", "0.02"], ["Variant 3", "#B8AFA2", "0.95", "0"]],
   },
   {
     name: "Nira Three-Seater", slug: "nira-three-seater", category: "sofas", room: "living-room", type: "sofa",

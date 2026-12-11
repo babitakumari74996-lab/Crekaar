@@ -56,7 +56,6 @@ export function CartView({ couponsEnabled, demoMode, shippingNote }: { couponsEn
                       <Link href={`/product/${line.slug}`} className="font-display text-xl hover:text-brass-deep">{line.name}</Link>
                       {line.variantName ? <p className="text-xs text-graphite/70">{line.variantName}</p> : null}
                       <div className="mt-1 flex items-center gap-2">
-                        {line.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
                         {line.stock !== null && line.quantity >= line.stock ? <Badge tone="brass">Max available</Badge> : null}
                       </div>
                     </div>

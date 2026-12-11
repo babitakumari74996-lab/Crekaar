@@ -95,7 +95,7 @@ export default async function AdminDashboardPage() {
             <tbody className="divide-y divide-ink/10 bg-paper">
               {recentOrders.map((order) => (
                 <tr key={order.id}>
-                  <td className="px-3 py-2"><Link href={`/admin/orders/${order.id}`} className="underline">{order.orderNumber}</Link>{order.isDemo ? <Badge tone="clay" className="ml-2">DEMO</Badge> : null}</td>
+                  <td className="px-3 py-2"><Link href={`/admin/orders/${order.id}`} className="underline">{order.orderNumber}</Link></td>
                   <td className="px-3 py-2">{order.customerName}<span className="block text-xs text-graphite/60">{order.phone}</span></td>
                   <td className="px-3 py-2 text-xs">{formatDateTime(order.createdAt)}</td>
                   <td className="px-3 py-2 text-xs">{order.status} / {order.paymentStatus}</td>

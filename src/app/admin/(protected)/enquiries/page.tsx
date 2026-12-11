@@ -34,7 +34,6 @@ export default async function AdminEnquiriesPage() {
                 <div>
                   <p className="font-medium">
                     {enquiry.referenceNumber} · {enquiry.furnitureType}
-                    {enquiry.isDemo ? <span className="ml-2"><Badge tone="clay">DEMO</Badge></span> : null}
                   </p>
                   <p className="text-xs text-graphite/70">
                     {formatDateTime(enquiry.createdAt)} · {enquiry.name} · {enquiry.phone} · {enquiry.email}

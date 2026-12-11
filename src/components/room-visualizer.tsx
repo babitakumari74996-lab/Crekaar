@@ -108,7 +108,6 @@ export function RoomVisualizer({ scenes, products }: { scenes: (Scene & { object
         >
           <div className="absolute inset-0 bg-ivory/25" />
           <div className="absolute left-3 top-3 flex flex-wrap gap-2">
-            {scene?.isDemo ? <Badge tone="clay">DEMO scene</Badge> : null}
             <Badge>2D placement mode</Badge>
           </div>
           {items.map((item) => (

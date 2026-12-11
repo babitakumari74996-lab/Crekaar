@@ -4,7 +4,7 @@ import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import * as t from "@/db/schema";
 import { OrderPanel } from "@/components/admin/order-panel";
-import { DemoBadge } from "@/components/ui";
+import { Badge } from "@/components/ui";
 import { refundOrderAction } from "@/app/actions/admin";
 import { razorpayConfigured } from "@/lib/razorpay";
 import { formatDateTime, formatINR } from "@/lib/utils";
@@ -33,7 +33,7 @@ export default async function AdminOrderDetailPage({ params }: { params: Promise
           <h1 className="font-display text-3xl">{order.orderNumber}</h1>
           <p className="text-sm text-graphite">Placed {formatDateTime(order.createdAt)} · {order.status} / {order.paymentStatus}</p>
         </div>
-        {order.isDemo ? <DemoBadge /> : null}
+        {order.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
       </div>
 
       <div className="grid gap-5 lg:grid-cols-2">

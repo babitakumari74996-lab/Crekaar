@@ -57,14 +57,7 @@ export default async function CustomDesignsPage({ searchParams }: { searchParams
             </ul>
             <p className="mt-3 text-xs text-graphite/70">CNC cutting, shaping and edge-banding in our own workshop.</p>
           </div>
-          <div className="border border-ink/10 bg-paper p-5 text-sm">
-            <p className="eyebrow text-brass-deep">Pricing on request</p>
-            <p className="mt-2 text-graphite">Never a fabricated price. Budget ranges in the form are guidance only.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              <Badge tone="brass">Quoted after conversation</Badge>
-              <Badge>Made to measure</Badge>
-            </div>
-          </div>
+          
           <p className="text-xs text-graphite/70">
             Prefer to talk? Call or WhatsApp{" "}
             <Link href={`tel:${settings.phone_display.replace(/\s/g, "")}`} className="underline">{settings.phone_display}</Link>. {settings.working_hours}.

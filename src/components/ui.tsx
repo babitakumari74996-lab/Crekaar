@@ -137,12 +137,12 @@ export function Price({
 }) {
   const sizes = { sm: "text-sm", md: "text-base", lg: "text-2xl" };
   if (pricingOnRequest) {
-    return <span className={cn(sizes[size], "font-medium text-graphite", className)}>Pricing on request</span>;
+    return null;
   }
   const formatted = formatINR(price);
   return (
     <span className={cn("flex flex-wrap items-baseline gap-2", className)}>
-      <span className={cn(sizes[size], "font-medium tabular-nums text-ink")}>{formatted ?? "Pricing on request"}</span>
+      <span className={cn(sizes[size], "font-medium tabular-nums text-ink")}>{formatted ?? ""}</span>
       {compareAt ? <span className="text-xs text-graphite/60 line-through tabular-nums">{formatINR(compareAt)}</span> : null}
     </span>
   );
@@ -247,9 +247,7 @@ export function SectionHeading({
   );
 }
 
-export function DemoBadge() {
-  return <Badge tone="clay">DEMO</Badge>;
-}
+
 
 export function AwaitingConfiguration({ children }: { children?: ReactNode }) {
   return (

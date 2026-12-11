@@ -86,65 +86,18 @@ export function PurchasePanel({ product, images, demoMode, whatsappNumber }: Pro
     <>
       <div className="lg:sticky lg:top-28">
         <div className="flex flex-wrap items-center gap-2">
-          {product.categoryName ? (
-            <ButtonLink href={`/shop/${product.categorySlug}`} variant="ghost" size="sm" className="px-0 text-[0.65rem] tracking-[0.16em] text-graphite hover:bg-transparent">
-              {product.categoryName} →
-            </ButtonLink>
-          ) : null}
-          {product.isDemo && demoMode ? <Badge tone="clay">DEMO</Badge> : null}
-          {product.isCustomisable ? <Badge tone="brass">Customisable</Badge> : null}
         </div>
         <h1 className="mt-3 text-[clamp(1.9rem,3.6vw,2.8rem)]">{product.name}</h1>
         {product.shortDescription ? <p className="mt-3 max-w-xl text-[0.97rem] leading-relaxed text-graphite">{product.shortDescription}</p> : null}
 
         <div className="mt-5">
           <Price price={product.price} compareAt={product.compareAtPrice} pricingOnRequest={product.pricingOnRequest} size="lg" />
-          {product.isDemo ? (
-            <p className="mt-1.5 text-[0.68rem] uppercase tracking-[0.12em] text-clay">Demo price — not a real Crekaar price</p>
-          ) : null}
         </div>
-
-        {product.variants.length ? (
-          <fieldset className="mt-7">
-            <legend className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-graphite">
-              Finish / size {variant ? <span className="font-normal normal-case tracking-normal text-graphite/70">— {variant.name}</span> : null}
-            </legend>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {product.variants.map((v: { id: number; stockQuantity: number | null; name: string; colour: string | null }) => {
-                const out = v.stockQuantity !== null && v.stockQuantity <= 0;
-                return (
-                  <button
-                    key={v.id}
-                    type="button"
-                    onClick={() => { setVariantId(v.id); setQuantity(1); }}
-                    aria-pressed={variantId === v.id}
-                    disabled={out}
-                    className={cn(
-                      "flex min-h-11 items-center gap-2 border px-3 text-xs transition",
-                      variantId === v.id ? "border-ink bg-ink text-ivory" : "border-ink/25 hover:border-ink",
-                      out && "cursor-not-allowed opacity-40 line-through",
-                    )}
-                  >
-                    <span
-                      aria-hidden
-                      className="h-3 w-3 rounded-full border border-ink/20"
-                      style={{ backgroundColor: COLOUR_MAP[v.colour?.toLowerCase() ?? ""] ?? "#C9B79A" }}
-                    />
-                    {v.name}
-                    {out ? <span className="ml-1 text-[0.6rem] uppercase">Sold out</span> : null}
-                  </button>
-                );
-              })}
-            </div>
-          </fieldset>
-        ) : null}
 
         {product.stockStatus && product.stockQuantity !== null ? (
           <p className="mt-5 text-sm text-graphite">
-            {soldOut ? "Currently unavailable" : product.stockQuantity !== null && product.stockQuantity <= 5 ? `Only ${product.stockQuantity} available (demo stock)` : "In stock (demo stock data)"}
+            {soldOut ? "Currently unavailable" : product.stockQuantity !== null && product.stockQuantity <= 5 ? `Only ${product.stockQuantity} available` : "In stock"}
           </p>
-        ) : product.stockStatus === "made_to_order" ? (
-          <p className="mt-5 text-sm text-graphite">Made to order in the workshop.</p>
         ) : null}
 
         <div className="mt-6 flex flex-wrap items-center gap-3">

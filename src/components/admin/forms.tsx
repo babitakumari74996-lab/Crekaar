@@ -192,6 +192,4 @@ export function PurgeDemoButton({ isAdmin }: { isAdmin: boolean }) {
   );
 }
 
-export function DemoMarker({ isDemo }: { isDemo: boolean }) {
-  return isDemo ? <Badge tone="clay">DEMO</Badge> : <span className="text-[0.6rem] uppercase tracking-[0.1em] text-graphite/50">Live</span>;
-}
+

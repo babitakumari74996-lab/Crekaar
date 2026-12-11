@@ -106,7 +106,7 @@ export default async function InteriorServicesPage() {
               ))}
             </div>
             <p className="mt-4 text-xs text-graphite/60">
-              {projects.some((p) => p.isDemo) ? "Some entries are DEMO placeholders. Replace them in Admin → Portfolio." : "Published Crekaar projects."}
+              Published Crekaar projects.
             </p>
             <p className="mt-2 text-xs text-graphite/60">Portfolio categories include {PORTFOLIO_CATEGORIES.slice(0, 4).join(", ")} and more.</p>
           </div>

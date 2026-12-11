@@ -127,48 +127,8 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
 
       <section className="container-editorial grid gap-10 py-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <h2 className="text-2xl">The detail</h2>
           <div className="mt-5 divide-y divide-ink/10 border-y border-ink/10">
-            <InfoBlock title="Description" open>
-              <p className="whitespace-pre-line">{product.description}</p>
-            </InfoBlock>
-            <InfoBlock title="Specifications">
-              <dl className="grid gap-2 sm:grid-cols-2">
-                <Spec label="Category" value={product.categoryName ?? "—"} />
-                <Spec label="Material" value={product.material ?? "Awaiting configuration"} />
-                <Spec label="Colour" value={product.colour ?? "Awaiting configuration"} />
-                <Spec label="Finish" value={product.finish ?? "Awaiting configuration"} />
-                <Spec label="SKU" value={product.sku ?? "Awaiting configuration"} />
-                <Spec label="Weight" value={product.weight ?? "Awaiting configuration"} />
-                <Spec label="Customisable" value={product.isCustomisable ? "Yes — made to measure" : "Ready to order"} />
-                <Spec label="Availability" value={product.stockStatus.replace(/_/g, " ")} />
-              </dl>
-            </InfoBlock>
-            <InfoBlock title="Dimensions">
-              <p>{product.dimensions ?? "Dimensions are confirmed during a custom enquiry."}</p>
-            </InfoBlock>
-            <InfoBlock title="Materials & finishes">
-              {product.variants.length ? (
-                <ul className="space-y-1.5">
-                  {product.variants.map((v) => (
-                    <li key={v.id}>
-                      {v.name} — {[v.colour, v.finish, v.material].filter(Boolean).join(", ")}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>Finish options are confirmed during a custom enquiry.</p>
-              )}
-            </InfoBlock>
-            <InfoBlock title="Care instructions">
-              <p>{product.careInstructions ?? "Care guidance is AWAITING CONFIGURATION."}</p>
-            </InfoBlock>
-            <InfoBlock title="Delivery & installation">
-              <p>{product.deliveryInfo ?? "Delivery and installation information is AWAITING BUSINESS CONFIGURATION. No delivery promise is made here."}</p>
-            </InfoBlock>
-            <InfoBlock title="Warranty">
-              <p>{product.warrantyInfo ?? "Warranty information is AWAITING BUSINESS CONFIGURATION. No coverage is implied."}</p>
-            </InfoBlock>
+            <p className="whitespace-pre-line">{product.description}</p>
           </div>
 
           <div className="mt-10" id="reviews">
@@ -182,7 +142,6 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
                   <li key={review.id} className="border border-ink/10 bg-paper p-5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm text-brass" aria-label={`${review.rating} out of 5`}>{"★".repeat(review.rating)}</span>
-                      {review.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
                     </div>
                     {review.title ? <p className="mt-2 font-medium">{review.title}</p> : null}
                     <p className="mt-1 text-sm text-graphite">{review.body}</p>
@@ -226,7 +185,7 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
           <Link href="/shop" className="link-underline text-xs uppercase tracking-[0.14em]">Shop all →</Link>
         </div>
         {related.length ? (
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
+          <div className="mt-8 min-w-0 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 lg:grid-cols-4 md:gap-x-6">
             {related.map((item, i) => (
               <ProductCard key={item.id} product={item} index={i} />
             ))}
@@ -236,18 +195,6 @@ export default async function ProductPage({ params }: { params: Promise<{ produc
         )}
       </section>
     </>
-  );
-}
-
-function InfoBlock({ title, children, open }: { title: string; children: React.ReactNode; open?: boolean }) {
-  return (
-    <details open={open} className="group py-4">
-      <summary className="flex min-h-11 items-center justify-between text-[0.95rem] font-medium">
-        {title}
-        <span aria-hidden className="acc-icon text-lg text-graphite transition-transform">+</span>
-      </summary>
-      <div className="pt-2 text-sm leading-relaxed text-graphite">{children}</div>
-    </details>
   );
 }
 

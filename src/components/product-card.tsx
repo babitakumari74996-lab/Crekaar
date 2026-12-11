@@ -183,7 +183,6 @@ export function ProductCard({ product, index = 0 }: { product: ProductCardData; 
                   <Price price={product.price} compareAt={product.compareAtPrice} pricingOnRequest={product.pricingOnRequest} size="lg" />
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-graphite">{product.shortDescription}</p>
-                {product.isDemo ? <p className="mt-3 text-xs text-clay">DEMO catalogue entry. Price and availability are placeholders.</p> : null}
                 <div className="mt-6">
                   {canBuy ? (
                     <Button onClick={() => { addToCart(); setQuickView(false); }} className="w-full rounded-full">

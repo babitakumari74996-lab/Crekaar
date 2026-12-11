@@ -199,13 +199,6 @@ export function FilterPanel({ basePath, searchParams, facets, categories, total,
 
   return (
     <>
-      <div className="mb-5 flex items-center justify-between lg:hidden">
-        <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-          Filters {activeCount ? `(${activeCount})` : ""}
-        </Button>
-        <p className="text-xs uppercase tracking-[0.12em] text-graphite/70">{total} items</p>
-      </div>
-
       <aside aria-label="Product filters" className="hidden w-64 shrink-0 lg:block">
         <div className="sticky top-28">
           <div className="flex items-center justify-between border-b border-ink/15 pb-3">

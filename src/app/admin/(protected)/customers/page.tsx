@@ -42,7 +42,7 @@ export default async function AdminCustomersPage() {
             {rows.map((user) => (
               <tr key={user.id}>
                 <td className="px-3 py-2">
-                  <p className="font-medium">{user.name} {user.isDemo ? <Badge tone="clay">DEMO</Badge> : null}</p>
+                  <p className="font-medium">{user.name}</p>
                   <p className="text-xs text-graphite/70">{user.email} · {user.phone ?? "no phone"}</p>
                 </td>
                 <td className="px-3 py-2 text-xs">{formatDate(user.createdAt)}</td>

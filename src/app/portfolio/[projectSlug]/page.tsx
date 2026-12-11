@@ -31,7 +31,6 @@ export default async function PortfolioProjectPage({ params }: { params: Promise
           <p className="eyebrow text-brass-deep">{project.category}</p>
           <h1 className="mt-2 text-[clamp(2rem,4.4vw,3.4rem)]">{project.title}</h1>
         </div>
-        {project.isDemo ? <Badge tone="clay">DEMO project entry</Badge> : null}
       </div>
       <p className="mt-4 max-w-2xl text-sm leading-relaxed text-graphite">
         {project.description ?? "Project notes are being prepared."}

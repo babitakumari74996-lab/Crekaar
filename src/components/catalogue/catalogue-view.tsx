@@ -118,7 +118,7 @@ export async function CatalogueView(props: CatalogueViewProps) {
             ) : null}
 
             {result.items.length ? (
-              <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
+              <div className="mt-6 min-w-0 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-2 md:gap-x-6 lg:grid-cols-3 xl:grid-cols-4">
                 {result.items.map((product, i) => (
                   <ProductCard key={product.id} product={product} index={i} />
                 ))}

@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState } from "react";
 import { saveResourceAction, saveThreeAssetAction } from "@/app/actions/admin";
-import { DeleteButton, DemoMarker } from "@/components/admin/forms";
+import { DeleteButton } from "@/components/admin/forms";
 import { Button, Field, Input, Select, Textarea } from "@/components/ui";
 import type { AdminRecord, FieldConfig, ResourceConfig } from "@/lib/admin-config";
 
@@ -92,7 +92,7 @@ export function ResourceManager({ resource, config, rows }: { resource: string; 
                     {typeof row[column.name] === "boolean" ? (row[column.name] ? "Yes" : "No") : String(row[column.name] ?? "—").slice(0, 90)}
                   </td>
                 ))}
-                {config.demoAware ? <td className="px-3 py-2"><DemoMarker isDemo={Boolean(row.isDemo)} /></td> : null}
+
                 <td className="px-3 py-2 text-right">
                   <div className="flex items-center justify-end gap-3">
                     <button type="button" onClick={() => { setCreating(false); setEditing(row); }} className="text-[0.65rem] uppercase tracking-[0.1em] underline">Edit</button>
@@ -132,7 +132,6 @@ export function ThreeAssetsManager({ products }: { products: ThreeProduct[] }) {
           <summary className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <span className="font-medium">{product.name}</span>
             <span className="flex items-center gap-2">
-              <DemoMarker isDemo={product.isDemo} />
               <span className={`text-[0.62rem] uppercase tracking-[0.1em] ${product.is3dEnabled ? "text-olive" : "text-graphite/60"}`}>
                 {product.is3dEnabled ? "3D enabled" : "3D off"}
               </span>

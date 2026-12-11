@@ -54,7 +54,6 @@ export default async function CollectionsPage() {
                   {collection.tagline ? <p className="text-sm text-graphite">{collection.tagline}</p> : null}
                 </div>
                 <div className="flex items-center gap-2">
-                  {collection.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
                   <span className="text-xs text-graphite/70">{previews[i]?.total ?? 0} pieces</span>
                 </div>
               </div>

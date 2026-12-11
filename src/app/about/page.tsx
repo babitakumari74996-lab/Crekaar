@@ -122,7 +122,7 @@ export default async function AboutPage() {
         <div className="container-editorial">
           <p className="eyebrow text-brass">Values</p>
           <h2 className="mt-3 max-w-2xl text-[clamp(1.8rem,3.4vw,2.6rem)]">Seven words the practice works by</h2>
-          <ul className="mt-8 grid grid-cols-2 gap-px bg-ivory/15 sm:grid-cols-4">
+          <ul className="mt-8 min-w-0 grid grid-cols-2 gap-px bg-ivory/15 sm:grid-cols-4">
             {VALUES.map((value) => (
               <li key={value} className="bg-ink p-5 font-display text-2xl">{value}</li>
             ))}
@@ -143,7 +143,6 @@ export default async function AboutPage() {
               </div>
               <div className="mt-2 flex items-center gap-2">
                 <p className="font-display text-lg group-hover:text-brass-deep">{project.title}</p>
-                {project.isDemo ? <Badge tone="clay">DEMO</Badge> : null}
               </div>
             </Link>
           ))}

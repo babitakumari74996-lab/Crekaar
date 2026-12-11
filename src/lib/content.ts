@@ -210,7 +210,7 @@ export const SORT_OPTIONS = [
 export const PAGE_SIZES = [12, 24, 48];
 
 export const AVAILABILITY_OPTIONS = [
-  { value: "in_stock", label: "In stock (demo stock data)" },
+  { value: "in_stock", label: "In stock" },
   { value: "made_to_order", label: "Made to order" },
   { value: "pricing_on_request", label: "Pricing on request" },
 ];
